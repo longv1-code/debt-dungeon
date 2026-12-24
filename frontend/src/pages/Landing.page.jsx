@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Shield, Swords, BarChart2, Skull, Coins, TrendingDown } from 'lucide-react'
 import LandingNavbar from '../components/layout/LandingNavbar'
 import { ROUTES } from '../constants/routes.constants'
+import { formatCurrency } from '../utils/currency.utils'
 import styles from './Landing.page.module.css'
 
 const FEATURES = [
@@ -68,7 +69,7 @@ const LandingPage = () => {
                     <div className={styles.heroStats}>
                         <div className={styles.heroStat}>
                             <Coins size={20} className={styles.heroStatIcon} />
-                            <span className={styles.heroStatValue}>$0</span>
+                            <span className={styles.heroStatValue}>{formatCurrency(0)}</span>
                             <span className={styles.heroStatLabel}>to get started</span>
                         </div>
                         <div className={styles.heroStatDivider} />

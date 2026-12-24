@@ -39,6 +39,7 @@
     justify-content: flex-end;
 }
 
+.pricingBtn,
 .loginBtn {
     font-family: var(--font-game);
     font-size: var(--text-xs);
@@ -50,6 +51,7 @@
     border: 1px solid transparent;
 }
 
+.pricingBtn:hover,
 .loginBtn:hover {
     color: var(--color-primary);
     background: rgba(201, 168, 76, 0.08);
@@ -89,6 +91,7 @@
     }
 
     .registerBtn,
+    .pricingBtn,
     .loginBtn {
         padding-inline: var(--space-3);
     }

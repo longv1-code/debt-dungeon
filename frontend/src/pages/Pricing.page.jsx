@@ -6,7 +6,11 @@ import { createCheckoutSession } from '../api/stripe.api.js'
 import LandingNavbar from '../components/layout/LandingNavbar'
 import Navbar from '../components/layout/Navbar'
 import { ROUTES } from '../constants/routes.constants'
+import { formatCurrency } from '../utils/currency.utils'
 import styles from './Pricing.page.module.css'
+
+const ADVENTURER_PRICE = 0
+const KNIGHT_PRICE = 5
 
 const ADVENTURER_FEATURES = [
     { text: 'Up to 3 active bosses', included: true },
@@ -69,7 +73,7 @@ const PricingPage = () => {
                             </div>
                             <h2 className={styles.tierName}>Adventurer</h2>
                             <div className={styles.price}>
-                                <span className={styles.amount}>$0</span>
+                                <span className={styles.amount}>{formatCurrency(ADVENTURER_PRICE)}</span>
                                 <span className={styles.period}>free forever</span>
                             </div>
                         </div>
@@ -100,7 +104,7 @@ const PricingPage = () => {
                             </div>
                             <h2 className={styles.tierName}>Knight</h2>
                             <div className={styles.price}>
-                                <span className={styles.amount}>$5</span>
+                                <span className={styles.amount}>{formatCurrency(KNIGHT_PRICE)}</span>
                                 <span className={styles.period}>one-time</span>
                             </div>
                         </div>
@@ -121,7 +125,9 @@ const PricingPage = () => {
                             ) : (
                             <button className={styles.upgradeBtn} onClick={handleUpgrade}>
                                 <Sword size={16} />
-                                {isSignedIn ? 'Upgrade to Knight — $5' : 'Get Knight — $5'}
+                                {isSignedIn
+                                    ? `Upgrade to Knight — ${formatCurrency(KNIGHT_PRICE)}`
+                                    : `Get Knight — ${formatCurrency(KNIGHT_PRICE)}`}
                             </button>
                         )}
                     </div>
